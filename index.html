@@ -1,675 +1,470 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nishant Agrawal - Web Developer | Modern Digital Solutions</title>
-    <meta name="description" content="Professional web developer Nishant Agrawal specializing in custom web development, e-commerce solutions, and high-performance digital platforms.">
+    <title>Nishant Agrawal — Full-Stack, 3D Web &amp; AI Developer</title>
+    <meta name="description" content="Freelance full-stack developer Nishant Agrawal (Founder at Infinite Club). High-converting websites, Shopify/WooCommerce stores, 3D Three.js experiences, and AI automation.">
     <meta name="author" content="Nishant Agrawal">
-    
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-    
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="min-h-screen">
 
     <!-- ===== NAVBAR ===== -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-inner">
-            <a href="#home" class="nav-logo">
-                Nishant Agrawal
+    <header class="nav" id="navbar">
+        <div class="container nav__inner">
+            <a href="#home" class="nav__logo">
+                <span class="nav__mark">NA</span>
+                <span>Nishant Agrawal</span>
             </a>
-            <div class="nav-links" id="navLinks">
-                <button class="nav-link active" data-section="home">Home</button>
-                <button class="nav-link" data-section="about">About</button>
-                <button class="nav-link" data-section="services">Services</button>
-                <button class="nav-link" data-section="portfolio">Portfolio</button>
-                <button class="nav-link" data-section="reviews">Reviews</button>
-                <button class="nav-link" data-section="contact">Contact</button>
-            </div>
-            <div class="nav-right">
-                <a href="https://wa.me/917467845015" target="_blank" class="nav-cta">
+
+            <nav class="nav__links" aria-label="Primary">
+                <a href="#work" class="nav__link">Work</a>
+                <a href="#services" class="nav__link">Services</a>
+                <a href="#reviews" class="nav__link">Reviews</a>
+                <a href="#about" class="nav__link">About</a>
+                <a href="#contact" class="nav__link">Contact</a>
+            </nav>
+
+            <div class="nav__actions">
+                <a href="https://infiniteclub.tech/" target="_blank" rel="noopener noreferrer" class="nav__studio">
+                    <i class="fas fa-arrow-up-right-from-square"></i> Infinite Club Studio
+                </a>
+                <a href="https://wa.me/917467845015" target="_blank" rel="noopener noreferrer" class="btn btn--lime btn--sm">
                     <i class="fab fa-whatsapp"></i> Hire Me
                 </a>
             </div>
-            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
             </button>
         </div>
-    </nav>
+    </header>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-overlay" id="mobileOverlay">
-        <button class="nav-link" data-section="home">Home</button>
-        <button class="nav-link" data-section="about">About</button>
-        <button class="nav-link" data-section="services">Services</button>
-        <button class="nav-link" data-section="portfolio">Portfolio</button>
-        <button class="nav-link" data-section="contact">Contact</button>
-        <a href="https://wa.me/917467845015" target="_blank" class="mobile-wa-btn">
-            <i class="fab fa-whatsapp"></i> WhatsApp Me
-        </a>
+    <div class="mobile-menu" id="mobileOverlay">
+        <a href="#work">Selected Work</a>
+        <a href="#services">Services</a>
+        <a href="#reviews">Client Reviews</a>
+        <a href="#about">About Me</a>
+        <a href="#contact">Contact</a>
+        <a href="https://infiniteclub.tech/" target="_blank" rel="noopener noreferrer" style="color:var(--lime);">Infinite Club Studio ↗</a>
+        <a href="https://wa.me/917467845015" target="_blank" rel="noopener noreferrer" style="background:var(--lime);color:var(--night);text-align:center;">WhatsApp Me</a>
     </div>
 
-    <!-- ===== HERO SECTION ===== -->
+    <!-- ===== HERO (Deep Navy + Orbit + Real Client Preview Tiles) ===== -->
     <section id="home" class="hero">
-        <!-- Canvas Starfield -->
-        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="hero__bg" aria-hidden="true"></div>
 
-        <!-- Floating Background Tech Icons (Left & Right Sides) -->
-        <div class="floating-icons">
-            <!-- Left Side Icons -->
-            <i class="fab fa-wordpress floating-icon" style="top:15%;left:3%;animation-delay:0s;" title="WordPress"></i>
-            <i class="fab fa-html5 floating-icon" style="top:38%;left:4%;animation-delay:0.8s;" title="HTML5"></i>
-            <i class="fab fa-js floating-icon" style="top:62%;left:3%;animation-delay:1.6s;" title="JavaScript"></i>
-            <i class="fab fa-react floating-icon" style="top:82%;left:5%;animation-delay:2.4s;" title="React.js"></i>
-            <i class="fab fa-python floating-icon" style="top:50%;left:7%;animation-delay:3.2s;" title="Python"></i>
+        <div class="container hero__copy">
+            <a href="https://infiniteclub.tech/" target="_blank" rel="noopener noreferrer" class="hero__badge">
+                <span class="dot"></span> Founder @ Infinite Club · Open for Freelance
+            </a>
 
-            <!-- Right Side Icons -->
-            <i class="fab fa-shopify floating-icon" style="top:15%;right:3%;animation-delay:1.2s;" title="Shopify"></i>
-            <i class="fab fa-css3-alt floating-icon" style="top:38%;right:4%;animation-delay:2s;" title="CSS3"></i>
-            <i class="fab fa-php floating-icon" style="top:62%;right:3%;animation-delay:0.4s;" title="PHP"></i>
-            <i class="fas fa-robot floating-icon" style="top:82%;right:5%;animation-delay:2.8s;" title="AI Automation"></i>
-            <i class="fas fa-database floating-icon" style="top:50%;right:7%;animation-delay:3.6s;" title="Database"></i>
-        </div>
-
-        <div class="container hero-wrapper">
-            <!-- Available badge -->
-            <div class="available-badge animate-fade-in">
-                <div class="pulse-dot"></div>
-                <span>Available for opportunities</span>
-            </div>
-
-            <!-- Big Name Heading -->
-            <h1 class="hero-title animate-fade-in">
-                HI, I'M <span class="hero-accent">NISHANT</span>
+            <h1>
+                <span class="h1-line">I build</span>
+                <span class="rot-word"><span id="rotatingWord">Websites</span></span>
+                <span class="h1-line">that actually convert.</span>
             </h1>
 
-            <!-- Centerpiece Avatar Circle with Glow & Badges (WordPress, Shopify, E-Commerce) -->
-            <div class="hero-avatar-container animate-fade-in" style="animation-delay:0.15s">
-                <div class="hero-photo-wrap">
-                    <div class="photo-glow"></div>
-                    <div class="photo-ring"></div>
-                    <div class="photo-circle">
-                        <span class="photo-initials">NA</span>
-                    </div>
-
-                    <!-- Floating Badges around Circle -->
-                    <div class="float-badge float-badge--top-left">
-                        <span>WORDPRESS</span>
-                    </div>
-                    <div class="float-badge float-badge--mid-left">
-                        <span>SHOPIFY</span>
-                    </div>
-                    <div class="float-badge float-badge--bottom-right">
-                        <span>E-COMMERCE</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dynamic Typing Subtitle -->
-            <h2 class="hero-subtitle animate-fade-in" style="animation-delay:0.25s">
-                <span id="typingText">Web Developer & E-Commerce Specialist</span><span class="typing-cursor">|</span>
-            </h2>
-            
-            <!-- Description -->
-            <p class="hero-desc animate-fade-in" style="animation-delay:0.35s">
-                I craft immersive digital experiences and high-converting e-commerce stores with cutting-edge tools and a passion for seamless interaction design.
+            <p class="hero__sub">
+                Hi, I’m <strong>Nishant Agrawal</strong> — full-stack, Shopify/WooCommerce, 3D Web &amp; AI developer. Clean code, fast turnarounds, and products built for revenue.
             </p>
 
-            <!-- Action Buttons -->
-            <div class="hero-buttons animate-fade-in" style="animation-delay:0.45s">
-                <button class="btn-solid" data-section="portfolio">
-                    EXPLORE PROJECTS
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                </button>
-                <a href="https://wa.me/917467845015" target="_blank" class="btn-ghost">
-                    LET'S COLLABORATE
+            <div class="hero__cta">
+                <a href="#contact" class="btn btn--lime">
+                    Start a project <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#work" class="btn btn--pill-outline">
+                    <i class="fas fa-play" style="font-size:0.75rem;"></i> See live work
                 </a>
             </div>
 
-            <!-- Social Links -->
-            <div class="hero-socials animate-fade-in" style="animation-delay:0.55s">
-                <a href="https://mail.google.com/mail/?view=cm&to=nishantagrawalqwe@gmail.com" target="_blank" class="hero-social-btn" title="Email Me">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <a href="https://wa.me/917467845015" target="_blank" class="hero-social-btn" title="WhatsApp Me">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-                <a href="https://infiniteclub.tech" target="_blank" class="hero-social-btn" title="Agency Website">
-                    <i class="fas fa-globe"></i>
-                </a>
+            <ul class="hero__proof">
+                <li><i class="fas fa-check"></i>Delivered in days</li>
+                <li><i class="fas fa-check"></i>100% code ownership</li>
+                <li><i class="fas fa-check"></i>Direct developer access</li>
+                <li class="proof__rating"><span>★★★★★</span>4.8 from 20+ client reviews</li>
+            </ul>
+        </div>
+
+        <!-- Floating Live Proof Cards -->
+        <div class="hero__cards" aria-hidden="true">
+            <div class="float-card float-card--order">
+                <div class="fc-head"><i class="fas fa-shopping-cart"></i> Store live</div>
+                <div class="fc-line"><i class="fas fa-check"></i>Payment gateway setup</div>
+                <div class="fc-line"><i class="fas fa-check"></i>Mobile-first checkout</div>
+            </div>
+            <div class="float-card float-card--speed">
+                <div class="fc-head"><i class="fas fa-bolt"></i> PageSpeed</div>
+                <div class="score"><b>98</b><span>/ 100</span></div>
+            </div>
+            <div class="float-card float-card--deploy">
+                <div class="fc-head"><i class="fas fa-robot"></i> AI + 3D Web</div>
+                <div class="fc-line"><i class="fas fa-check"></i>Three.js interactive</div>
+                <div class="fc-line"><i class="fas fa-check"></i>WhatsApp / Web bots</div>
+            </div>
+        </div>
+
+        <!-- Orbit Stage + Angled Scrolling Project Tiles -->
+        <div class="container hero__stage" aria-hidden="true">
+            <div class="tiles tiles--l">
+                <figure class="tile">
+                    <img class="shot" src="assets/projects/mera-bageecha-mobile.webp" style="--shot-dur:22s;" alt="">
+                    <figcaption><i class="fas fa-globe"></i> Mera Bageecha</figcaption>
+                </figure>
+                <figure class="tile">
+                    <img class="shot" src="assets/projects/diamonddesk-mobile.webp" style="--shot-dur:26s;--shot-delay:-6s;" alt="">
+                    <figcaption><i class="fas fa-globe"></i> DiamondDesk</figcaption>
+                </figure>
+            </div>
+
+            <div class="orbit-stage">
+                <div class="stage__halo"></div>
+                <div class="orbit orbit--outer" id="orbitOuter"></div>
+                <div class="orbit orbit--inner" id="orbitInner"></div>
+                <div class="stage__core">
+                    <span class="stage__core-initials">NA</span>
+                    <span class="stage__core-sub">Full-Stack</span>
+                </div>
+            </div>
+
+            <div class="tiles tiles--r">
+                <figure class="tile">
+                    <img class="shot" src="assets/projects/revomusic-mobile.webp" style="--shot-dur:24s;--shot-delay:-3s;" alt="">
+                    <figcaption><i class="fas fa-globe"></i> RevoMusic</figcaption>
+                </figure>
+                <figure class="tile">
+                    <img class="shot" src="assets/projects/skill-rise-mobile.webp" style="--shot-dur:20s;--shot-delay:-9s;" alt="">
+                    <figcaption><i class="fas fa-globe"></i> Skill Rise</figcaption>
+                </figure>
             </div>
         </div>
     </section>
 
-
-    <!-- ===== PORTFOLIO SECTION (CLEAN FULL-BLEED ANGLED CAROUSEL) ===== -->
-    <section id="portfolio" class="section portfolio-section">
+    <!-- ===== SELECTED LIVE WORK ===== -->
+    <section id="work" class="section section--dark">
         <div class="container">
-            <div class="section-heading">
-                <div class="line-mask animate-in-view">
-                    <span class="mask-word">Featured</span>
-                    <span class="mask-word">Projects</span>
-                </div>
-                <p class="section-sub">Interactive showcase of live, production websites I've engineered and launched</p>
-            </div>
-        </div>
-
-        <!-- Clean Full-Bleed Angled Carousel -->
-        <div class="angled-carousel" id="carousel">
-            
-            <!-- Card 0: Mera Bageecha -->
-            <div class="angled-carousel__card" data-index="0">
-                <div class="card-iframe-wrap card-iframe-wrap--img">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Fmerabageecha.in&screenshot=true&meta=false&embed=screenshot.url" alt="Mera Bageecha" loading="lazy">
-                </div>
-                <!-- Details shown on hover / arrow (No blur) -->
-                <div class="angled-carousel__card-overlay">
-                    <div class="overlay-content">
-                        <span class="overlay-badge">E-Commerce</span>
-                        <h3>Mera Bageecha</h3>
-                        <p>Himalayan Organic Fruits Store</p>
-                        <a href="https://merabageecha.in/" target="_blank" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Visit Live Site</a>
-                    </div>
-                </div>
+            <div class="head">
+                <span class="eyebrow">Selected Work</span>
+                <h2>Live platforms I’ve <em>built &amp; launched</em></h2>
+                <p>Real production stores, portals, 3D demos, and SaaS platforms running for clients today.</p>
             </div>
 
-            <!-- Card 1: PupHub Store -->
-            <div class="angled-carousel__card" data-index="1">
-                <div class="card-iframe-wrap card-iframe-wrap--img">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Fpuphub.store&screenshot=true&meta=false&embed=screenshot.url" alt="PupHub Store" loading="lazy">
+            <div class="work-grid">
+                <!-- Featured: Vismaya 3D -->
+                <div class="work-cell work-cell--featured">
+                    <article class="work">
+                        <div class="work__stage">
+                            <div class="browser">
+                                <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><i class="fas fa-lock"></i>kerala-theater-3d.vercel.app</span></div>
+                                <div class="browser__view"><img class="shot" src="assets/projects/vismaya-3d-desktop.webp" style="--shot-dur:28s;" alt="Vismaya Cinemas 3D"></div>
+                            </div>
+                            <div class="phone"><div class="phone__view"><img class="shot" src="assets/projects/vismaya-3d-mobile.webp" style="--shot-dur:22s;" alt=""></div></div>
+                        </div>
+                        <div class="work__meta">
+                            <div class="work__row"><span class="work__badge">3D Web Demo</span><span class="work__num">01</span></div>
+                            <h3>Vismaya Cinemas 3D</h3>
+                            <p>Interactive Three.js 3D cinema auditorium &amp; live seat-POV selector showcase — custom WebGL design concept.</p>
+                            <a class="work__link" href="https://kerala-theater-3d.vercel.app/" target="_blank" rel="noopener noreferrer">Launch 3D demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </article>
                 </div>
-                <!-- Details shown on hover / arrow (No blur) -->
-                <div class="angled-carousel__card-overlay">
-                    <div class="overlay-content">
-                        <span class="overlay-badge">Pet Store</span>
-                        <h3>PupHub Store</h3>
-                        <p>D2C Pet Products & Accessories</p>
-                        <a href="https://puphub.store/" target="_blank" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Visit Live Site</a>
-                    </div>
+
+                <!-- 02 Mera Bageecha -->
+                <div class="work-cell">
+                    <article class="work">
+                        <div class="work__stage">
+                            <div class="browser">
+                                <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><i class="fas fa-lock"></i>merabageecha.in</span></div>
+                                <div class="browser__view"><img class="shot" src="assets/projects/mera-bageecha-desktop.webp" style="--shot-dur:30s;--shot-delay:-3s;" alt="Mera Bageecha"></div>
+                            </div>
+                            <div class="phone"><div class="phone__view"><img class="shot" src="assets/projects/mera-bageecha-mobile.webp" style="--shot-dur:24s;" alt=""></div></div>
+                        </div>
+                        <div class="work__meta">
+                            <div class="work__row"><span class="work__badge">E-Commerce · 10 Days</span><span class="work__num">02</span></div>
+                            <h3>Mera Bageecha</h3>
+                            <p>Himalayan organic fruits store with WooCommerce, online ordering, payment gateway, and shipping workflows.</p>
+                            <a class="work__link" href="https://merabageecha.in/" target="_blank" rel="noopener noreferrer">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 03 DiamondDesk -->
+                <div class="work-cell">
+                    <article class="work">
+                        <div class="work__stage">
+                            <div class="browser">
+                                <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><i class="fas fa-lock"></i>diamonddesk.in</span></div>
+                                <div class="browser__view"><img class="shot" src="assets/projects/diamonddesk-desktop.webp" style="--shot-dur:32s;--shot-delay:-6s;" alt="DiamondDesk"></div>
+                            </div>
+                            <div class="phone"><div class="phone__view"><img class="shot" src="assets/projects/diamonddesk-mobile.webp" style="--shot-dur:24s;" alt=""></div></div>
+                        </div>
+                        <div class="work__meta">
+                            <div class="work__row"><span class="work__badge">B2B Portal</span><span class="work__num">03</span></div>
+                            <h3>DiamondDesk</h3>
+                            <p>Certified diamonds and gemstone sourcing portal handling thousands of SKUs with zero-lag filtering &amp; admin panel.</p>
+                            <a class="work__link" href="https://diamonddesk.in/" target="_blank" rel="noopener noreferrer">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 04 RevoMusic -->
+                <div class="work-cell">
+                    <article class="work">
+                        <div class="work__stage">
+                            <div class="browser">
+                                <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><i class="fas fa-lock"></i>revomusic.in</span></div>
+                                <div class="browser__view"><img class="shot" src="assets/projects/revomusic-desktop.webp" style="--shot-dur:28s;--shot-delay:-9s;" alt="RevoMusic"></div>
+                            </div>
+                            <div class="phone"><div class="phone__view"><img class="shot" src="assets/projects/revomusic-mobile.webp" style="--shot-dur:22s;" alt=""></div></div>
+                        </div>
+                        <div class="work__meta">
+                            <div class="work__row"><span class="work__badge">Music Platform</span><span class="work__num">04</span></div>
+                            <h3>RevoMusic</h3>
+                            <p>Artist distribution and streaming platform engineered for independent musicians with custom UI.</p>
+                            <a class="work__link" href="https://revomusic.in/" target="_blank" rel="noopener noreferrer">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 05 Skill Rise -->
+                <div class="work-cell">
+                    <article class="work">
+                        <div class="work__stage">
+                            <div class="browser">
+                                <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><i class="fas fa-lock"></i>skillrisedigital.online</span></div>
+                                <div class="browser__view"><img class="shot" src="assets/projects/skill-rise-desktop.webp" style="--shot-dur:30s;--shot-delay:-4s;" alt="Skill Rise Digital"></div>
+                            </div>
+                            <div class="phone"><div class="phone__view"><img class="shot" src="assets/projects/skill-rise-mobile.webp" style="--shot-dur:22s;" alt=""></div></div>
+                        </div>
+                        <div class="work__meta">
+                            <div class="work__row"><span class="work__badge">EdTech</span><span class="work__num">05</span></div>
+                            <h3>Skill Rise Digital</h3>
+                            <p>Course management, student dashboards, and payment integration built end to end.</p>
+                            <a class="work__link" href="https://skillrisedigital.online/" target="_blank" rel="noopener noreferrer">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 06 PupHub -->
+                <div class="work-cell">
+                    <article class="work">
+                        <div class="work__stage">
+                            <div class="browser">
+                                <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><i class="fas fa-lock"></i>puphub.store</span></div>
+                                <div class="browser__view"><img class="shot" src="assets/projects/puphub-desktop.webp" style="--shot-dur:28s;" alt="PupHub Store"></div>
+                            </div>
+                            <div class="phone"><div class="phone__view"><img class="shot" src="assets/projects/puphub-mobile.webp" style="--shot-dur:24s;" alt=""></div></div>
+                        </div>
+                        <div class="work__meta">
+                            <div class="work__row"><span class="work__badge">Shopify D2C</span><span class="work__num">06</span></div>
+                            <h3>PupHub Store</h3>
+                            <p>Custom Shopify storefront for pet essentials with responsive product discovery &amp; fast mobile checkout.</p>
+                            <a class="work__link" href="https://puphub.store/" target="_blank" rel="noopener noreferrer">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 07 Infinite Club Studio -->
+                <div class="work-cell">
+                    <article class="work">
+                        <div class="work__stage">
+                            <div class="browser">
+                                <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url"><i class="fas fa-lock"></i>infiniteclub.tech</span></div>
+                                <div class="browser__view"><img class="shot" src="assets/projects/infiniteclub-desktop.webp" style="--shot-dur:28s;--shot-delay:-7s;" alt="Infinite Club"></div>
+                            </div>
+                            <div class="phone"><div class="phone__view"><img class="shot" src="assets/projects/aibotick-mobile.webp" style="--shot-dur:24s;" alt=""></div></div>
+                        </div>
+                        <div class="work__meta">
+                            <div class="work__row"><span class="work__badge">My Studio</span><span class="work__num">07</span></div>
+                            <h3>Infinite Club</h3>
+                            <p>My digital agency hub for full-team builds, template systems, AI chatbots, and startup growth platforms.</p>
+                            <a class="work__link" href="https://infiniteclub.tech/" target="_blank" rel="noopener noreferrer">Visit Infinite Club <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </article>
                 </div>
             </div>
 
-            <!-- Card 2: RevoMusic -->
-            <div class="angled-carousel__card" data-index="2">
-                <div class="card-iframe-wrap card-iframe-wrap--img">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Frevomusic.in&screenshot=true&meta=false&embed=screenshot.url" alt="RevoMusic" loading="lazy">
-                </div>
-                <!-- Details shown on hover / arrow (No blur) -->
-                <div class="angled-carousel__card-overlay">
-                    <div class="overlay-content">
-                        <span class="overlay-badge">Music Platform</span>
-                        <h3>RevoMusic</h3>
-                        <p>Artist Distribution & Streaming</p>
-                        <a href="https://revomusic.in/" target="_blank" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Visit Live Site</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 3: Aibotick -->
-            <div class="angled-carousel__card" data-index="3">
-                <div class="card-iframe-wrap card-iframe-wrap--img">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Faibotick.com&screenshot=true&meta=false&embed=screenshot.url" alt="Aibotick" loading="lazy">
-                </div>
-                <!-- Details shown on hover / arrow (No blur) -->
-                <div class="angled-carousel__card-overlay">
-                    <div class="overlay-content">
-                        <span class="overlay-badge">AI Solutions</span>
-                        <h3>Aibotick</h3>
-                        <p>Customer Support Chatbots & Workflows</p>
-                        <a href="https://aibotick.com/" target="_blank" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Visit Live Site</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 4: Skill Rise Digital -->
-            <div class="angled-carousel__card" data-index="4">
-                <div class="card-iframe-wrap card-iframe-wrap--img">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Fskillrisedigital.online&screenshot=true&meta=false&embed=screenshot.url" alt="Skill Rise Digital" loading="lazy">
-                </div>
-                <!-- Details shown on hover / arrow (No blur) -->
-                <div class="angled-carousel__card-overlay">
-                    <div class="overlay-content">
-                        <span class="overlay-badge">EdTech</span>
-                        <h3>Skill Rise Digital</h3>
-                        <p>Practical Digital Skills Courses & Learning Platform</p>
-                        <a href="https://skillrisedigital.online/" target="_blank" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Visit Live Site</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 5: DiamondDesk -->
-            <div class="angled-carousel__card" data-index="5">
-                <div class="card-iframe-wrap card-iframe-wrap--img">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Fdiamonddesk.in&screenshot=true&meta=false&embed=screenshot.url" alt="DiamondDesk" loading="lazy">
-                </div>
-                <!-- Details shown on hover / arrow (No blur) -->
-                <div class="angled-carousel__card-overlay">
-                    <div class="overlay-content">
-                        <span class="overlay-badge">B2B Platform</span>
-                        <h3>DiamondDesk</h3>
-                        <p>Certified Diamonds & Gemstone Sourcing Portal</p>
-                        <a href="https://diamonddesk.in/" target="_blank" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Visit Live Site</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 6: Infinite Club -->
-            <div class="angled-carousel__card" data-index="6">
-                <div class="card-iframe-wrap card-iframe-wrap--img">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Finfiniteclub.tech&screenshot=true&meta=false&embed=screenshot.url" alt="Infinite Club" loading="lazy">
-                </div>
-                <!-- Details shown on hover / arrow (No blur) -->
-                <div class="angled-carousel__card-overlay">
-                    <div class="overlay-content">
-                        <span class="overlay-badge">Agency</span>
-                        <h3>Infinite Club</h3>
-                        <p>Digital Development & Growth Agency</p>
-                        <a href="https://infiniteclub.tech/" target="_blank" class="overlay-btn"><i class="fas fa-external-link-alt"></i> Visit Live Site</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Controls -->
-            <div class="angled-carousel__nav angled-carousel__nav--left" id="carouselPrev" aria-label="Previous project"><i class="fas fa-chevron-left"></i></div>
-            <div class="angled-carousel__nav angled-carousel__nav--right" id="carouselNext" aria-label="Next project"><i class="fas fa-chevron-right"></i></div>
-            <div class="carousel-dots" id="carouselDots"></div>
-        </div>
-
-        <div class="container">
-            <!-- Portfolio Stats Banner -->
-            <div class="portfolio-stats-box">
-                <h3>Engineering Standards</h3>
-                <p>Every web project is developed with rigorous attention to speed, aesthetics, and conversions</p>
-                <div class="portfolio-stats-row">
-                    <div class="p-stat">
-                        <div class="p-stat-val">100%</div>
-                        <div class="p-stat-lbl">Mobile Responsive</div>
-                    </div>
-                    <div class="p-stat">
-                        <div class="p-stat-val"><i class="fas fa-bolt" style="color:var(--primary)"></i> Ultra</div>
-                        <div class="p-stat-lbl">Fast Performance</div>
-                    </div>
-                    <div class="p-stat">
-                        <div class="p-stat-val">Clean</div>
-                        <div class="p-stat-lbl">Maintainable Code</div>
-                    </div>
-                </div>
+            <!-- Outcomes Strip -->
+            <div class="results">
+                <div class="result" style="--acc:#d4ff3a"><strong>34 → 98</strong><span>PageSpeed jump after rebuild</span><em>Marketing agency, Noida</em></div>
+                <div class="result" style="--acc:#5b9bff"><strong>10 days</strong><span>Live WooCommerce store + payments</span><em>Mera Bageecha</em></div>
+                <div class="result" style="--acc:#a78bfa"><strong>2 weeks</strong><span>Scratch to online ordering &amp; bookings</span><em>Restaurant, Hyderabad</em></div>
+                <div class="result" style="--acc:#ff8a5c"><strong>0 crashes</strong><span>Through Diwali sale traffic spike</span><em>E-commerce brand</em></div>
             </div>
         </div>
     </section>
 
-    <!-- ===== REVIEWS / TESTIMONIALS SECTION ===== -->
-    <section id="reviews" class="section reviews-section">
+    <!-- ===== ANGLING COLOUR MARQUEE BANDS ===== -->
+    <div class="bands" aria-hidden="true">
+        <div class="band band--lime"><div class="band__track is-reverse" id="bandLime"></div></div>
+        <div class="band band--blue"><div class="band__track" id="bandBlue"></div></div>
+    </div>
+
+    <!-- ===== TECH STACK CHIPS ===== -->
+    <section class="tech">
         <div class="container">
-            <div class="section-heading">
-                <div class="line-mask animate-in-view">
-                    <span class="mask-word">What</span>
-                    <span class="mask-word">Clients</span>
-                    <span class="mask-word">Say</span>
-                </div>
-                <p class="section-sub">Trusted by businesses worldwide to deliver exceptional digital experiences</p>
-            </div>
-        </div>
-
-        <!-- Row 1: Scrolls Left -->
-        <div class="reviews-marquee">
-            <div class="marquee-track marquee-track--left">
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Got our WooCommerce store done in like 10 days. Clean design, fast loading, and he even helped set up the payment gateway. Really happy with the work."</p><div class="review-author"><strong>Rajesh M.</strong><span>Mera Bageecha</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Solid Shopify work. Had to go back and forth on a few design things but he was patient and got it right."</p><div class="review-author"><strong>Deepak S.</strong><span>PupHub Store</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"We needed a music distribution platform and honestly didn't think a freelancer could pull it off. Nishant proved us wrong — the UI came out really well and artists are loving it."</p><div class="review-author"><strong>Vikram Sharma</strong><span>RevoMusic</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Very professional guy. Does what he says, delivers on time."</p><div class="review-author"><strong>Anita D.</strong><span>Jewellery Business</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Our old website was embarrassing honestly. Nishant redesigned everything and now we actually get leads from it. Bounce rate went down a lot."</p><div class="review-author"><strong>Manish Tiwari</strong><span>Digital Agency, Delhi</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Quick turnaround and clean code. Would recommend."</p><div class="review-author"><strong>Priya P.</strong><span>Skill Rise Digital</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"He redesigned our e-commerce store and sales genuinely went up. Not just a pretty website — he thinks about what converts. That's rare to find."</p><div class="review-author"><strong>Arun Kapoor</strong><span>Fashion Brand, Mumbai</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Good WordPress developer. Delivered what we asked for, no drama."</p><div class="review-author"><strong>Neha Joshi</strong><span>Startup Founder</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"We use Nishant for white-label projects. His code quality is solid and our clients have never complained about anything he's built."</p><div class="review-author"><strong>Rahul Verma</strong><span>Web Agency, Pune</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Totally worth it. Will hire again for sure."</p><div class="review-author"><strong>Sneha G.</strong><span>Entrepreneur, Jaipur</span></div></div>
-                <!-- Duplicate for seamless loop -->
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Got our WooCommerce store done in like 10 days. Clean design, fast loading, and he even helped set up the payment gateway. Really happy with the work."</p><div class="review-author"><strong>Rajesh M.</strong><span>Mera Bageecha</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Solid Shopify work. Had to go back and forth on a few design things but he was patient and got it right."</p><div class="review-author"><strong>Deepak S.</strong><span>PupHub Store</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"We needed a music distribution platform and honestly didn't think a freelancer could pull it off. Nishant proved us wrong — the UI came out really well and artists are loving it."</p><div class="review-author"><strong>Vikram Sharma</strong><span>RevoMusic</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Very professional guy. Does what he says, delivers on time."</p><div class="review-author"><strong>Anita D.</strong><span>Jewellery Business</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Our old website was embarrassing honestly. Nishant redesigned everything and now we actually get leads from it. Bounce rate went down a lot."</p><div class="review-author"><strong>Manish Tiwari</strong><span>Digital Agency, Delhi</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Quick turnaround and clean code. Would recommend."</p><div class="review-author"><strong>Priya P.</strong><span>Skill Rise Digital</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"He redesigned our e-commerce store and sales genuinely went up. Not just a pretty website — he thinks about what converts. That's rare to find."</p><div class="review-author"><strong>Arun Kapoor</strong><span>Fashion Brand, Mumbai</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Good WordPress developer. Delivered what we asked for, no drama."</p><div class="review-author"><strong>Neha Joshi</strong><span>Startup Founder</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"We use Nishant for white-label projects. His code quality is solid and our clients have never complained about anything he's built."</p><div class="review-author"><strong>Rahul Verma</strong><span>Web Agency, Pune</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Totally worth it. Will hire again for sure."</p><div class="review-author"><strong>Sneha G.</strong><span>Entrepreneur, Jaipur</span></div></div>
-            </div>
-        </div>
-
-        <!-- Row 2: Scrolls Right -->
-        <div class="reviews-marquee">
-            <div class="marquee-track marquee-track--right">
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Built our diamond sourcing portal with filtering, admin panel, everything. Handles thousands of products without any lag. Very impressed with the backend work."</p><div class="review-author"><strong>Amit Jain</strong><span>DiamondDesk</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Reliable and gets the job done. Website looks great on mobile too."</p><div class="review-author"><strong>Sanjay Mishra</strong><span>Real Estate, Lucknow</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Nishant set up payment gateways, shipping integration, inventory — the whole thing. Even during our Diwali sale traffic spike, nothing crashed."</p><div class="review-author"><strong>Rohit Agarwal</strong><span>E-Commerce Brand</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Always responds fast. Gives good suggestions too, doesn't just agree with everything you say."</p><div class="review-author"><strong>Pooja Rawat</strong><span>Fitness Studio, Dehradun</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Our EdTech platform had complex requirements — course management, student dashboard, payment integration. He handled all of it and delivered on time."</p><div class="review-author"><strong>Kavita S.</strong><span>Skill Rise Digital</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"The chatbot he integrated into our site actually works well. Saves us a lot of time on support queries."</p><div class="review-author"><strong>Nitin Saxena</strong><span>SaaS Company</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"From scratch to live in 2 weeks flat. Our restaurant site now takes online orders and table bookings. Customers love it. Couldn't ask for more."</p><div class="review-author"><strong>Arjun Reddy</strong><span>Restaurant, Hyderabad</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Best freelance developer I've worked with so far. No cap."</p><div class="review-author"><strong>Karan Malhotra</strong><span>Startup Founder</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Got our agency site rebuilt and PageSpeed went from 34 to 98. Clients actually noticed the difference. Referrals went up after that."</p><div class="review-author"><strong>Sameer Khan</strong><span>Marketing Agency, Noida</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Affordable and produces quality work. Hard combo to find these days."</p><div class="review-author"><strong>Ritu Sharma</strong><span>Boutique Owner, Indore</span></div></div>
-                <!-- Duplicate for seamless loop -->
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Built our diamond sourcing portal with filtering, admin panel, everything. Handles thousands of products without any lag. Very impressed with the backend work."</p><div class="review-author"><strong>Amit Jain</strong><span>DiamondDesk</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Reliable and gets the job done. Website looks great on mobile too."</p><div class="review-author"><strong>Sanjay Mishra</strong><span>Real Estate, Lucknow</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Nishant set up payment gateways, shipping integration, inventory — the whole thing. Even during our Diwali sale traffic spike, nothing crashed."</p><div class="review-author"><strong>Rohit Agarwal</strong><span>E-Commerce Brand</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Always responds fast. Gives good suggestions too, doesn't just agree with everything you say."</p><div class="review-author"><strong>Pooja Rawat</strong><span>Fitness Studio, Dehradun</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Our EdTech platform had complex requirements — course management, student dashboard, payment integration. He handled all of it and delivered on time."</p><div class="review-author"><strong>Kavita S.</strong><span>Skill Rise Digital</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"The chatbot he integrated into our site actually works well. Saves us a lot of time on support queries."</p><div class="review-author"><strong>Nitin Saxena</strong><span>SaaS Company</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"From scratch to live in 2 weeks flat. Our restaurant site now takes online orders and table bookings. Customers love it. Couldn't ask for more."</p><div class="review-author"><strong>Arjun Reddy</strong><span>Restaurant, Hyderabad</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Best freelance developer I've worked with so far. No cap."</p><div class="review-author"><strong>Karan Malhotra</strong><span>Startup Founder</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Got our agency site rebuilt and PageSpeed went from 34 to 98. Clients actually noticed the difference. Referrals went up after that."</p><div class="review-author"><strong>Sameer Khan</strong><span>Marketing Agency, Noida</span></div></div>
-                <div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Affordable and produces quality work. Hard combo to find these days."</p><div class="review-author"><strong>Ritu Sharma</strong><span>Boutique Owner, Indore</span></div></div>
-            </div>
+            <p class="tech__label">Core Tech Stack I Ship With</p>
+            <ul class="tech__row" id="techRow"></ul>
         </div>
     </section>
 
-    <!-- ===== ABOUT SECTION ===== -->
-    <section id="about" class="section about-section">
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="section">
         <div class="container">
-            <div class="section-heading">
-                <div class="line-mask animate-in-view">
-                    <span class="mask-word">About</span>
-                    <span class="mask-word">Me</span>
-                </div>
-                <p class="section-sub">A passionate web developer with a fresh perspective and strong technical foundation, ready to bring innovative solutions to your projects.</p>
+            <div class="head">
+                <span class="eyebrow">What I Do</span>
+                <h2>Three pillars, <em>built right</em></h2>
+                <p>Hire me directly for clean execution, or tap my studio team when your project scales.</p>
             </div>
 
-            <div class="about-grid">
-                <div class="about-text">
-                    <div class="line-mask animate-in-view">
-                        <span class="mask-word">My</span>
-                        <span class="mask-word">Journey</span>
-                    </div>
-                    <div class="about-paragraphs">
-                        <p>I started building websites out of pure passion for technology and design. Over the years, I've developed and launched multiple live digital platforms — spanning farm-fresh Himalayan e-commerce stores, B2B diamond sourcing portals, practical digital skills learning platforms, music streaming networks, and AI chatbot automation suites.</p>
-                        <p>I manage the entire digital lifecycle from end to end: architecture, frontend development, WooCommerce & Shopify backend integration, SEO ranking, and Google/Meta performance advertising. My focus is always on building experiences that convert visitors into loyal clients.</p>
-                        <p>My philosophy is simple: understand the core business objective, engineer clean and scalable code, and ensure a flawless user experience across every screen size.</p>
-                    </div>
-                </div>
-                
-                <div class="about-cards">
-                    <div class="info-card">
-                        <div class="info-icon"><i class="fas fa-code"></i></div>
-                        <div class="info-content">
-                            <h4>Full-Stack Development</h4>
-                            <p>Modern web applications built with HTML5, CSS3, JavaScript, PHP, React & Node.js.</p>
-                        </div>
-                    </div>
-                    <div class="info-card">
-                        <div class="info-icon"><i class="fas fa-shopping-cart"></i></div>
-                        <div class="info-content">
-                            <h4>E-Commerce Specialist</h4>
-                            <p>WooCommerce & Shopify stores with automated payment gateways and inventory systems.</p>
-                        </div>
-                    </div>
-                    <div class="info-card">
-                        <div class="info-icon"><i class="fas fa-chart-line"></i></div>
-                        <div class="info-content">
-                            <h4>Marketing & SEO Growth</h4>
-                            <p>Targeted Google Ads, Meta ad campaigns, and on-page SEO strategies that drive conversions.</p>
-                        </div>
-                    </div>
-                    <div class="info-card">
-                        <div class="info-icon"><i class="fas fa-rocket"></i></div>
-                        <div class="info-content">
-                            <h4>End-to-End Delivery</h4>
-                            <p>From initial design mockup to live deployment, SSL configuration, and domain management.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Skills pills -->
-            <div class="skills-box">
-                <h3>Technical Skills & Expertise</h3>
-                <div class="skills-pills">
-                    <div class="pill">HTML5</div>
-                    <div class="pill">CSS3</div>
-                    <div class="pill">JavaScript (ES6+)</div>
-                    <div class="pill">PHP</div>
-                    <div class="pill">React.js</div>
-                    <div class="pill">Node.js</div>
-                    <div class="pill">WordPress</div>
-                    <div class="pill">WooCommerce</div>
-                    <div class="pill">Shopify</div>
-                    <div class="pill">Tailwind CSS</div>
-                    <div class="pill">REST APIs</div>
-                    <div class="pill">SEO Optimization</div>
-                    <div class="pill">Google Ads</div>
-                    <div class="pill">Meta Ads</div>
-                    <div class="pill">Git & GitHub</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ===== SERVICES SECTION ===== -->
-    <section id="services" class="section services-section">
-        <div class="container">
-            <div class="section-heading">
-                <div class="line-mask animate-in-view">
-                    <span class="mask-word">My</span>
-                    <span class="mask-word">Services</span>
-                </div>
-                <p class="section-sub">Delivering professional web development solutions with modern technologies and best practices</p>
-            </div>
-            
             <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-blob-bg"></div>
-                    <div class="service-inner">
-                        <div class="service-icon-wrap"><i class="fas fa-code"></i></div>
-                        <h3>Custom Web Development</h3>
-                        <p>Hand-coded, lightning-fast responsive websites built with clean HTML5, CSS3, and JavaScript architecture.</p>
-                        <ul>
-                            <li><span class="dot"></span>Custom Frontend Engineering</li>
-                            <li><span class="dot"></span>Pixel-Perfect Responsive Layouts</li>
-                            <li><span class="dot"></span>Speed & Performance Tuning</li>
-                            <li><span class="dot"></span>Cross-Browser Compatibility</li>
-                        </ul>
-                    </div>
+                <div class="scard" style="--acc:#1d5fe0">
+                    <div class="scard__top"><span class="scard__num">01</span><span class="scard__icon"><i class="fas fa-shopping-bag"></i></span></div>
+                    <h3>Websites &amp; E-Commerce</h3>
+                    <p>Custom WordPress, WooCommerce, and Shopify stores — speed fixes, mobile drawer bugs, payment gateways, and full redesigns.</p>
+                    <ul class="scard__tags"><li>Shopify OS 2.0</li><li>WooCommerce</li><li>PageSpeed 95+</li></ul>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-blob-bg"></div>
-                    <div class="service-inner">
-                        <div class="service-icon-wrap"><i class="fas fa-shopping-bag"></i></div>
-                        <h3>E-Commerce Stores</h3>
-                        <p>High-converting online stores built on WooCommerce and Shopify with seamless payment and order tracking.</p>
-                        <ul>
-                            <li><span class="dot"></span>WooCommerce & Shopify Stores</li>
-                            <li><span class="dot"></span>Secure Payment Gateway Setup</li>
-                            <li><span class="dot"></span>Automated Inventory & Shipping</li>
-                            <li><span class="dot"></span>Optimized Checkout Funnels</li>
-                        </ul>
-                    </div>
+                <div class="scard" style="--acc:#7c3aed">
+                    <div class="scard__top"><span class="scard__num">02</span><span class="scard__icon"><i class="fas fa-cube"></i></span></div>
+                    <h3>React, 3D Web &amp; Apps</h3>
+                    <p>Interactive Three.js showcases, React + Vite SaaS platforms, dashboards, and Flutter cross-platform mobile apps.</p>
+                    <ul class="scard__tags"><li>React / Node.js</li><li>Three.js WebGL</li><li>Flutter / Supabase</li></ul>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-blob-bg"></div>
-                    <div class="service-inner">
-                        <div class="service-icon-wrap"><i class="fab fa-wordpress"></i></div>
-                        <h3>WordPress Solutions</h3>
-                        <p>Full-scale WordPress development including custom themes, plugin configuration, and ongoing site maintenance.</p>
-                        <ul>
-                            <li><span class="dot"></span>Custom WordPress Themes</li>
-                            <li><span class="dot"></span>Plugin Integration & Setup</li>
-                            <li><span class="dot"></span>Security & Speed Optimization</li>
-                            <li><span class="dot"></span>Reliable Website Maintenance</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-blob-bg"></div>
-                    <div class="service-inner">
-                        <div class="service-icon-wrap"><i class="fas fa-robot"></i></div>
-                        <h3>AI & Automation Setup</h3>
-                        <p>Integration of intelligent AI chatbots and automation workflows to capture leads and assist customers 24/7.</p>
-                        <ul>
-                            <li><span class="dot"></span>AI Customer Support Bots</li>
-                            <li><span class="dot"></span>Lead Generation Workflows</li>
-                            <li><span class="dot"></span>API Webhook Integrations</li>
-                            <li><span class="dot"></span>CRM & Email Syncing</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-blob-bg"></div>
-                    <div class="service-inner">
-                        <div class="service-icon-wrap"><i class="fas fa-bullhorn"></i></div>
-                        <h3>SEO & Paid Advertising</h3>
-                        <p>Comprehensive digital growth strategies including targeted Google Ads, Meta campaigns, and high-ranking SEO.</p>
-                        <ul>
-                            <li><span class="dot"></span>Google Search & Display Ads</li>
-                            <li><span class="dot"></span>Meta / Facebook Ad Campaigns</li>
-                            <li><span class="dot"></span>Technical & On-Page SEO</li>
-                            <li><span class="dot"></span>Conversion Rate Optimization</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-blob-bg"></div>
-                    <div class="service-inner">
-                        <div class="service-icon-wrap"><i class="fas fa-mobile-alt"></i></div>
-                        <h3>Responsive UI/UX Design</h3>
-                        <p>Modern user interface design that feels intuitive, engaging, and flawless across phones, tablets, and desktops.</p>
-                        <ul>
-                            <li><span class="dot"></span>Mobile-First UI Architecture</li>
-                            <li><span class="dot"></span>Touch-Friendly Interactions</li>
-                            <li><span class="dot"></span>Modern Dark Theme Aesthetics</li>
-                            <li><span class="dot"></span>Interactive Visual Motion</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Services CTA Box -->
-            <div class="services-cta-box">
-                <h3>Ready to Start Your Project?</h3>
-                <p>Let's collaborate to bring your vision to life with modern web technologies and proven growth strategies</p>
-                <div class="cta-stats-row">
-                    <div class="cta-stat">
-                        <div class="cta-stat-label">Professional Execution</div>
-                        <div class="cta-stat-value">Clear & Agile Process</div>
-                    </div>
-                    <div class="cta-stat">
-                        <div class="cta-stat-label">Modern Stack</div>
-                        <div class="cta-stat-value">React, WordPress & Shopify</div>
-                    </div>
-                    <div class="cta-stat">
-                        <div class="cta-stat-label">Results Focused</div>
-                        <div class="cta-stat-value">High Conversion Design</div>
-                    </div>
+                <div class="scard" style="--acc:#ea580c">
+                    <div class="scard__top"><span class="scard__num">03</span><span class="scard__icon"><i class="fas fa-robot"></i></span></div>
+                    <h3>AI Chatbots &amp; Automation</h3>
+                    <p>WhatsApp &amp; website AI assistants, lead qualification flows, CRM syncing, and white-label overflow support for agencies.</p>
+                    <ul class="scard__tags"><li>AI Chatbots</li><li>API Webhooks</li><li>Agency Overflow</li></ul>
                 </div>
             </div>
         </div>
     </section>
 
-
-
-    <!-- ===== CONTACT SECTION ===== -->
-    <section id="contact" class="section contact-section">
+    <!-- ===== STATS BANNER ===== -->
+    <section class="stats">
         <div class="container">
-            <div class="section-heading">
-                <div class="line-mask animate-in-view">
-                    <span class="mask-word">Get</span>
-                    <span class="mask-word">In</span>
-                    <span class="mask-word">Touch</span>
+            <div class="stats__grid">
+                <div class="stat"><strong>50<em>+</em></strong><span>Projects delivered</span></div>
+                <div class="stat"><strong>30<em>+</em></strong><span>Happy clients</span></div>
+                <div class="stat"><strong>99<em>%</em></strong><span>Success rate</span></div>
+                <div class="stat"><strong>24<em>h</em></strong><span>Turnaround reply</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== REVIEWS MARQUEE ===== -->
+    <section id="reviews" class="section section--dark reviews-sec">
+        <div class="container">
+            <div class="head">
+                <span class="eyebrow">Client Stories</span>
+                <h2>What clients say <em>about working with me</em></h2>
+                <p class="rating"><span class="rating__stars">★★★★★</span>4.8 / 5 average across 20 client reviews</p>
+            </div>
+        </div>
+        <div class="reviews">
+            <div class="reviews__row"><div class="reviews__track" id="reviewsRow1"></div></div>
+            <div class="reviews__row"><div class="reviews__track is-reverse" id="reviewsRow2"></div></div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT + STUDIO CROSS-LINK ===== -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="about">
+                <div class="about__text">
+                    <span class="eyebrow">About Me</span>
+                    <h2>Hands-on developer. <em>Founder of Infinite Club.</em></h2>
+                    <p>I’ve shipped live e-commerce stores, B2B diamond portals, EdTech platforms, music distribution tools, and Three.js 3D demos. Whether you’re a startup founder needing an MVP or a digital agency needing reliable white-label overflow capacity, you talk directly to the builder.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i>Direct communication — zero middle-manager delays</li>
+                        <li><i class="fas fa-check"></i>Fast 48h bug fixes or full 10-day store launches</li>
+                        <li><i class="fas fa-check"></i>Serving founders &amp; agencies across India, US, UK &amp; UAE</li>
+                    </ul>
+                    <a href="https://infiniteclub.tech/" target="_blank" rel="noopener noreferrer" class="btn btn--dark" style="margin-top:6px;">
+                        Explore Infinite Club Agency <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
                 </div>
-                <p class="section-sub">Ready to start your next project? Let's discuss how I can help bring your ideas to life.</p>
+
+                <div class="about__card">
+                    <img src="assets/logo-mark.png" alt="Infinite Club Mark">
+                    <strong>Infinite Club · Studio</strong>
+                    <p>“Work directly with Nishant for freelance speed, or scale with our studio team at infiniteclub.tech.”</p>
+                    <span><i class="fas fa-map-pin"></i>India-based · Globally serving</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section section--alt">
+        <div class="container">
+            <div class="head">
+                <span class="eyebrow">Get In Touch</span>
+                <h2>Ready to build <em>something fast?</em></h2>
+                <p>Tell me what you need — I reply with a clear scope and timeline within 24 hours.</p>
             </div>
 
             <div class="contact-grid">
-                <!-- Form -->
-                <div class="contact-form-card">
-                    <h3>Send Me a Message</h3>
-                    <p>I'd love to hear about your project. Fill out the form and I'll get back to you promptly.</p>
-                    <form class="contact-form" id="contactForm">
+                <div class="contact-card">
+                    <h3>Send a Quick Brief</h3>
+                    <p>Fill this in and it opens your email ready to send directly to my inbox.</p>
+                    <form id="contactForm">
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="name">Full Name *</label>
-                                <input type="text" id="name" placeholder="Your name" required>
+                                <label for="name">Your Name *</label>
+                                <input type="text" id="name" placeholder="Nishant / Alex" required>
                             </div>
                             <div class="form-group">
-                                <label for="email">Email Address *</label>
-                                <input type="email" id="email" placeholder="your@email.com" required>
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" placeholder="you@company.com" required>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" placeholder="What's this project about?">
+                            <label for="subject">Project Type</label>
+                            <input type="text" id="subject" placeholder="Shopify fix, custom website, 3D demo, AI bot...">
                         </div>
                         <div class="form-group">
-                            <label for="message">Message *</label>
-                            <textarea id="message" rows="4" placeholder="Tell me about your requirements, timeline, and goals..." required></textarea>
+                            <label for="message">Details *</label>
+                            <textarea id="message" rows="4" placeholder="Goals, timeline, or store link..." required></textarea>
                         </div>
-                        <button type="submit" class="form-submit-btn">
+                        <button type="submit" class="btn btn--lime" style="width:100%;">
                             <i class="fas fa-paper-plane"></i> Send Message
                         </button>
                     </form>
                 </div>
 
-                <!-- Info & CTA -->
-                <div class="contact-info-col">
-                    <div class="contact-info-card">
-                        <h3>Contact Information</h3>
-                        
-                        <a href="mailto:nishantagrawalqwe@gmail.com" class="contact-item contact-item--link">
-                            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
-                            <div>
-                                <div class="ci-label">Email</div>
-                                <span>nishantagrawalqwe@gmail.com</span>
-                            </div>
+                <div class="contact-card">
+                    <h3>Direct Channels</h3>
+                    <p>Fastest response is on WhatsApp or email.</p>
+                    <div class="c-links">
+                        <a class="c-link" href="https://wa.me/917467845015" target="_blank" rel="noopener noreferrer">
+                            <span class="c-link__icon"><i class="fab fa-whatsapp"></i></span>
+                            <div><small>WhatsApp</small><span>+91 7467845015</span></div>
                         </a>
-                        
-                        <a href="https://wa.me/917467845015" target="_blank" class="contact-item contact-item--link">
-                            <div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div>
-                            <div>
-                                <div class="ci-label">WhatsApp</div>
-                                <span>+91 7467845015</span>
-                            </div>
+                        <a class="c-link" href="mailto:infiniteclub14@gmail.com">
+                            <span class="c-link__icon"><i class="fas fa-envelope"></i></span>
+                            <div><small>Business Email</small><span>infiniteclub14@gmail.com</span></div>
                         </a>
-                        
-                        <a href="https://infiniteclub.tech" target="_blank" class="contact-item contact-item--link">
-                            <div class="contact-item-icon"><i class="fas fa-globe"></i></div>
-                            <div>
-                                <div class="ci-label">Agency Website</div>
-                                <span>infiniteclub.tech</span>
-                            </div>
+                        <a class="c-link" href="mailto:nishantagrawalqwe@gmail.com">
+                            <span class="c-link__icon"><i class="fas fa-at"></i></span>
+                            <div><small>Direct Email</small><span>nishantagrawalqwe@gmail.com</span></div>
                         </a>
-                        
-                        <div class="contact-item">
-                            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
-                            <div>
-                                <div class="ci-label">Location</div>
-                                <span>India • Global Remote</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom CTA Card -->
-                    <div class="contact-cta-card">
-                        <h3>Let's Build Something Amazing</h3>
-                        <p>Whether you need a new website, a custom WooCommerce store, or performance marketing optimization.</p>
-                        <div class="mini-stats">
-                            <div><strong>Quick Response</strong><span>Within 24 hours</span></div>
-                            <div><strong>Free Consultation</strong><span>Direct Discussion</span></div>
-                        </div>
+                        <a class="c-link" href="https://www.linkedin.com/in/nishant-agrawal-a605a139b/" target="_blank" rel="noopener noreferrer">
+                            <span class="c-link__icon"><i class="fab fa-linkedin-in"></i></span>
+                            <div><small>LinkedIn</small><span>Nishant Agrawal</span></div>
+                        </a>
+                        <a class="c-link" href="https://infiniteclub.tech/" target="_blank" rel="noopener noreferrer">
+                            <span class="c-link__icon"><i class="fas fa-globe"></i></span>
+                            <div><small>Agency Studio</small><span>infiniteclub.tech</span></div>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -678,27 +473,19 @@
 
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
-        <div class="container footer-inner">
-            <p class="footer-text">© 2026 Nishant Agrawal. All rights reserved.</p>
-            <div class="footer-socials">
-                <a href="https://mail.google.com/mail/?view=cm&to=nishantagrawalqwe@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a>
-                <a href="https://wa.me/917467845015" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                <a href="https://infiniteclub.tech" target="_blank" title="Website"><i class="fas fa-globe"></i></a>
+        <div class="container footer__inner">
+            <p>© 2026 Nishant Agrawal · Founder at <a href="https://infiniteclub.tech/" target="_blank" rel="noopener noreferrer" style="color:var(--lime);text-decoration:none;">Infinite Club</a></p>
+            <div class="footer__links">
+                <a href="https://infiniteclub.tech/" target="_blank" rel="noopener noreferrer">Infinite Club Studio</a>
+                <a href="https://www.linkedin.com/in/nishant-agrawal-a605a139b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://wa.me/917467845015" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="mailto:infiniteclub14@gmail.com">Email</a>
             </div>
         </div>
     </footer>
 
-    <!-- ===== SCROLL TO TOP BUTTON ===== -->
-    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
-        <i class="fas fa-arrow-up"></i>
-        <span class="scroll-top-ping"></span>
-    </button>
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
-    </div>
-
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
