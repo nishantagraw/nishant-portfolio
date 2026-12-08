@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 2. Rotating italic word in hero
-  const words = ['Websites', '3D Web Apps', 'Shopify Stores', 'AI Automation', 'Mobile Apps'];
+  const words = ['AI Video Ads', 'Reels & UGC', 'Meta Ad Systems', 'Shopify Stores', 'AI Automation'];
   const wordEl = document.getElementById('rotatingWord');
   let wordIdx = 0;
   if (wordEl) {
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fillOrbit('orbitInner', innerIcons);
 
   // 4. Angled marquee bands
-  const bandWords = ['Websites', '3D Web', 'Shopify', 'WooCommerce', 'React Apps', 'AI Chatbots', 'WordPress', 'Fast Delivery'];
+  const bandWords = ['AI Video Ads', 'UGC Videos', 'Retention Reels', 'Meta Advantage+', '3-Second Hooks', 'WhatsApp AI Bots', 'Shopify & 3D Web', '72h Turnaround'];
   const sparkle = '<svg width="18" height="18" viewBox="0 0 24 24" class="sparkle" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>';
   const fillBand = (id) => {
     const el = document.getElementById(id);
