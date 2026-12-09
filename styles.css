@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Nishant Agrawal — Freelance Developer Portfolio (Infinite Club Visual System)
-   Deep Navy (#07091a) + Editorial Paper (#f4f1ea) + Electric Blue (#1d5fe0) + Lime (#d4ff3a)
+   Nishant Agrawal — Founder Portfolio (Infinite Club v3 "Clean Agency" System)
+   White (#ffffff) + Deep Navy (#07091a) + Electric Blue (#1d5fe0) + Lime (#d4ff3a)
    ========================================================================== */
 
 :root {
   --bg: #ffffff;
-  --paper: #f4f1ea;
-  --paper-2: #ebe7dc;
+  --paper: #ffffff;
+  --paper-2: #f6f8fc;
   --night: #07091a;
   --night-2: #0d1230;
   --night-line: rgba(255, 255, 255, 0.11);
@@ -14,8 +14,8 @@
   --text: #0b1220;
   --text-2: #4a5670;
   --text-3: #7a869d;
-  --line: #e4dfd1;
-  --line-strong: #d2cbb8;
+  --line: #e3e8f0;
+  --line-strong: #cdd6e4;
   --brand: #1d5fe0;
   --brand-600: #164bb8;
   --lime: #d4ff3a;
